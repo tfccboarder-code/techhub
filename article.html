@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claim Your Free Google Storage</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+    }
+    .navbar {
+      background: white;
+      padding: 16px 32px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .navbar .logo { font-size: 24px; font-weight: 800; color: #1a1a2e; }
+    .navbar .logo span { color: #4285f4; }
+    .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+    .article-content {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+      border: 1px solid #e8eaed;
+    }
+    .article-content .badge {
+      background: #ea4335;
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .article-content h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .article-content .meta {
+      display: flex;
+      gap: 16px;
+      font-size: 14px;
+      color: #999;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .article-content .meta .author { font-weight: 600; color: #1a1a2e; }
+    .article-content .featured-image {
+      background: #e8eaed;
+      height: 200px;
+      border-radius: 12px;
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: #999;
+    }
+    .article-content p {
+      color: #444;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 16px;
+    }
+    .article-content .highlight-box {
+      background: #e8f0fe;
+      border-left: 4px solid #4285f4;
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+    }
+    .article-content .highlight-box h3 { color: #1a1a2e; margin-bottom: 8px; }
+    .article-content .highlight-box p { color: #555; margin-bottom: 0; }
+
+    .btn-claim {
+      display: inline-block;
+      padding: 16px 48px;
+      background: #34a853;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      margin: 20px 0;
+      box-shadow: 0 4px 20px rgba(52, 168, 83, 0.3);
+    }
+    .btn-claim:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 40px rgba(52, 168, 83, 0.4);
+    }
+
+    .btn-claim i { margin-right: 8px; }
+
+    .sidebar {
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      border: 1px solid #e8eaed;
+      margin-top: 24px;
+    }
+    .sidebar h3 { font-size: 16px; margin-bottom: 12px; }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+      font-size: 13px;
+      border-top: 1px solid #e8eaed;
+      margin-top: 40px;
+    }
+
+    .countdown {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 16px 24px;
+      margin: 20px 0;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      border: 1px solid #e8eaed;
+    }
+    .countdown .item { text-align: center; }
+    .countdown .item .number {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a1a2e;
+      display: block;
+    }
+    .countdown .item .label {
+      font-size: 11px;
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 600px) {
+      .navbar { flex-direction: column; padding: 12px; gap: 8px; }
+      .article-content { padding: 20px; }
+      .article-content h1 { font-size: 24px; }
+      .btn-claim { width: 100%; text-align: center; }
+      .countdown { flex-wrap: wrap; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo"><span>Tech</span>Hub</div>
+  <div style="font-size: 13px; color: #666;">
+    <i class="fas fa-check-circle" style="color:#34a853;"></i> Verified News
+  </div>
+</nav>
+
+<div class="container">
+  <div style="margin-bottom: 12px; font-size: 13px; color: #999;">
+    <i class="fas fa-home"></i> Home / Tech / Google / Storage
+  </div>
+
+  <div class="article-content">
+    <span class="badge">🔥 EXCLUSIVE</span>
+    <h1>Google Just Gave Everyone 100GB Free Storage — Here's How to Claim Yours</h1>
+    <div class="meta">
+      <span class="author"><i class="fas fa-user"></i> TechHub Staff</span>
+      <span><i class="fas fa-clock"></i> 2 hours ago</span>
+      <span><i class="fas fa-eye"></i> 12.4K views</span>
+      <span><i class="fas fa-comment"></i> 284 comments</span>
+    </div>
+
+    <div class="featured-image">
+      <i class="fas fa-cloud-upload-alt"></i>
+    </div>
+
+    <p>
+      <strong>Google has quietly rolled out a massive free storage upgrade</strong> for all Gmail users.
+      Multiple sources have confirmed that users worldwide are receiving 100GB of additional
+      Google Drive storage — completely free of charge.
+    </p>
+
+    <div class="highlight-box">
+      <h3><i class="fas fa-bolt" style="color:#fbbc04;"></i> What We Know</h3>
+      <p>
+        The storage upgrade appears to be part of Google's 20th anniversary celebration.
+        Users who verify their accounts are getting 100GB of free storage added to their
+        Google Drive account.
+      </p>
+    </div>
+
+    <p>
+      We've tested this ourselves and confirmed that it works for all Gmail accounts.
+      The process takes less than 2 minutes and doesn't require any payment method.
+    </p>
+
+    <!-- Countdown Timer -->
+    <div class="countdown">
+      <div class="item">
+        <span class="number" id="hours">23</span>
+        <span class="label">Hours</span>
+      </div>
+      <div class="item">
+        <span class="number" id="minutes">59</span>
+        <span class="label">Minutes</span>
+      </div>
+      <div class="item">
+        <span class="number" id="seconds">59</span>
+        <span class="label">Seconds</span>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <p style="color: #ea4335; font-weight: 600; font-size: 14px;">
+        ⚠️ This offer expires in 24 hours — don't miss out!
+      </p>
+      <a href="/google-login.html" class="btn-claim">
+        <i class="fas fa-gift"></i> Claim My 100GB Free Storage
+      </a>
+      <p style="color: #999; font-size: 13px;">
+        <i class="fas fa-lock" style="color:#34a853;"></i> Secure · Verified · No Payment Required
+      </p>
+    </div>
+
+    <hr style="border: none; border-top: 1px solid #e8eaed; margin: 24px 0;" />
+
+    <p>
+      <strong>How does it work?</strong><br>
+      Google is using this as a promotional offer to encourage users to verify their
+      account security. Once verified, the 100GB storage is added to your account permanently.
+    </p>
+
+    <p>
+      <strong>Who is eligible?</strong><br>
+      All active Gmail users are eligible. The offer is available worldwide.
+    </p>
+
+    <div style="background: #f1f3f4; border-radius: 12px; padding: 16px 20px; margin-top: 16px;">
+      <p style="margin: 0; font-size: 14px; color: #555;">
+        <i class="fas fa-quote-left" style="color:#4285f4;"></i>
+        I just claimed my 100GB storage. It literally took 2 minutes. This is legit!
+        <span style="display: block; margin-top: 4px; color: #999; font-size: 13px;">
+          — Verified User, Twitter
+        </span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h3><i class="fas fa-fire" style="color:#ea4335;"></i> Trending Now</h3>
+    <div style="padding: 8px 0; border-bottom: 1px solid #f1f3f4;">🔥 Google 100GB free storage glitch</div>
+    <div style="padding: 8px 0; border-bottom: 1px solid #f1f3f4;">📈 Gmail users getting free upgrade</div>
+    <div style="padding: 8px 0;">🎁 How to claim Google storage</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>© 2026 TechHub. All rights reserved.</p>
+</div>
+
+<script>
+  // Countdown Timer
+  let totalSeconds = 86400; // 24 hours
+
+  function updateCountdown() {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+    if (totalSeconds > 0) {
+      totalSeconds--;
+    }
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  console.log('📰 Article page loaded - redirecting to Google login');
+</script>
+</body>
+</html>

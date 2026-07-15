@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechHub - Latest Tech News & Reviews</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📰</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      color: #1a1a2e;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(ellipse at 10% 20%, rgba(66, 133, 244, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 80%, rgba(234, 67, 53, 0.02) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(251, 188, 4, 0.01) 0%, transparent 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 14px 40px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      transition: all 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .navbar .logo {
+      font-size: 26px;
+      font-weight: 900;
+      color: #1a1a2e;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navbar .logo span {
+      color: #4285f4;
+      position: relative;
+    }
+
+    .navbar .logo span::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #4285f4;
+      border-radius: 10px;
+      opacity: 0.3;
+    }
+
+    .navbar .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #666;
+      align-items: center;
+    }
+
+    .navbar .nav-links a {
+      text-decoration: none;
+      color: #666;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .navbar .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #4285f4;
+      transition: width 0.3s ease;
+    }
+
+    .navbar .nav-links a:hover {
+      color: #4285f4;
+    }
+
+    .navbar .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .navbar .nav-links .subscribe-btn {
+      background: #4285f4;
+      color: white !important;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .navbar .nav-links .subscribe-btn::after {
+      display: none;
+    }
+
+    .navbar .nav-links .subscribe-btn:hover {
+      background: #1557b0;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(66, 133, 244, 0.3);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      padding: 60px 40px 50px;
+      margin: 0 20px 30px;
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(66, 133, 244, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(234, 67, 53, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero h1 .highlight {
+      color: #4285f4;
+      position: relative;
+    }
+
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: rgba(66, 133, 244, 0.2);
+      border-radius: 10px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.6);
+      font-size: 16px;
+      max-width: 500px;
+      line-height: 1.7;
+    }
+
+    .hero .hero-stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    .hero .hero-stats .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero .hero-stats .stat-item .number {
+      font-size: 24px;
+      font-weight: 800;
+      color: white;
+    }
+
+    .hero .hero-stats .stat-item .label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .breadcrumb a {
+      color: #4285f4;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .breadcrumb .separator {
+      color: #ddd;
+    }
+
+    /* ===== ARTICLE CARDS ===== */
+    .article-card {
+      background: white;
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0,0,0,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .article-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc04, #34a853);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .article-card:hover::before {
+      opacity: 1;
+    }
+
+    .article-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 48px rgba(0,0,0,0.07);
+      border-color: rgba(66, 133, 244, 0.1);
+    }
+
+    .article-card .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .article-card .badge.hot {
+      background: rgba(234, 67, 53, 0.1);
+      color: #ea4335;
+    }
+
+    .article-card .badge.new {
+      background: rgba(52, 168, 83, 0.1);
+      color: #34a853;
+    }
+
+    .article-card .badge.trending {
+      background: rgba(66, 133, 244, 0.1);
+      color: #4285f4;
+    }
+
+    .article-card .badge.popular {
+      background: rgba(251, 188, 4, 0.15);
+      color: #e37400;
+    }
+
+    .article-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #1a1a2e;
+      transition: color 0.3s ease;
+      line-height: 1.3;
+    }
+
+    .article-card:hover h2 {
+      color: #4285f4;
+    }
+
+    .article-card p {
+      color: #666;
+      line-height: 1.7;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .article-card .meta {
+      display: flex;
+      gap: 20px;
+      font-size: 13px;
+      color: #999;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .article-card .meta i {
+      margin-right: 4px;
+      font-size: 12px;
+    }
+
+    .article-card .meta .author {
+      font-weight: 600;
+      color: #1a1a2e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .article-card .meta .author .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4285f4, #1557b0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .article-card .meta .read-time {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .article-card .card-arrow {
+      position: absolute;
+      right: 24px;
+      bottom: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #f5f7fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a1a2e;
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateX(-10px);
+    }
+
+    .article-card:hover .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .article-card .card-arrow i {
+      font-size: 16px;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      background: white;
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid rgba(0,0,0,0.04);
+      margin-top: 24px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+    }
+
+    .sidebar h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sidebar h3 .fire {
+      color: #ea4335;
+    }
+
+    .sidebar .trending-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f3f4;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .sidebar .trending-item:hover {
+      padding-left: 4px;
+    }
+
+    .sidebar .trending-item:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar .trending-item .num {
+      font-weight: 800;
+      color: #4285f4;
+      font-size: 18px;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .sidebar .trending-item .num.top1 { color: #ea4335; }
+    .sidebar .trending-item .num.top2 { color: #fbbc04; }
+    .sidebar .trending-item .num.top3 { color: #34a853; }
+
+    .sidebar .trending-item .text {
+      font-size: 14px;
+      color: #1a1a2e;
+      flex: 1;
+    }
+
+    .sidebar .trending-item .trend-badge {
+      font-size: 10px;
+      background: rgba(52, 168, 83, 0.08);
+      color: #34a853;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* ===== NEWSLETTER ===== */
+    .newsletter-box {
+      background: white;
+      border-radius: 20px;
+      padding: 32px;
+      margin-top: 24px;
+      text-align: center;
+      border: 1px solid rgba(0,0,0,0.04);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+      background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    }
+
+    .newsletter-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-box p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .newsletter-box .newsletter-form {
+      display: flex;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .newsletter-box .newsletter-form input {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid #e8eaed;
+      border-radius: 30px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-box .newsletter-form input:focus {
+      border-color: #4285f4;
+      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.08);
+    }
+
+    .newsletter-box .newsletter-form button {
+      padding: 12px 24px;
+      background: #4285f4;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+
+    .newsletter-box .newsletter-form button:hover {
+      background: #1557b0;
+      transform: scale(1.02);
+    }
+
+    /* ===== AD SPACE ===== */
+    .ad-space {
+      background: rgba(0,0,0,0.02);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 24px;
+      border: 1px dashed #dadce0;
+      transition: all 0.3s ease;
+    }
+
+    .ad-space:hover {
+      border-color: #4285f4;
+      background: rgba(66, 133, 244, 0.02);
+    }
+
+    .ad-space span {
+      color: #999;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+      font-size: 13px;
+      border-top: 1px solid #e8eaed;
+      margin-top: 40px;
+    }
+
+    .footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer .footer-links a {
+      color: #999;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 13px;
+    }
+
+    .footer .footer-links a:hover {
+      color: #4285f4;
+    }
+
+    /* ===== POPUP ===== */
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      padding: 20px;
+      animation: overlayIn 0.3s ease;
+    }
+
+    @keyframes overlayIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .popup-overlay.show { display: flex; }
+
+    .popup {
+      background: white;
+      border-radius: 24px;
+      padding: 48px 40px 36px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      animation: popIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+      position: relative;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .popup .popup-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: #ccc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .popup .popup-close:hover {
+      color: #666;
+      transform: rotate(90deg);
+    }
+
+    .popup .icon {
+      font-size: 56px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .popup .icon .gift-box {
+      display: inline-block;
+      animation: giftShake 2s ease-in-out infinite;
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: rotate(0deg); }
+      5% { transform: rotate(-8deg); }
+      10% { transform: rotate(8deg); }
+      15% { transform: rotate(0deg); }
+    }
+
+    .popup h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #1a1a2e;
+    }
+
+    .popup p {
+      color: #666;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .popup .popup-timer {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 16px 0 24px;
+    }
+
+    .popup .popup-timer .time-unit {
+      background: #f5f7fa;
+      padding: 8px 14px;
+      border-radius: 12px;
+      min-width: 56px;
+    }
+
+    .popup .popup-timer .time-unit .number {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1a1a2e;
+      display: block;
+    }
+
+    .popup .popup-timer .time-unit .label {
+      font-size: 10px;
+      color: #999;
+      text-transform: uppercase;
+    }
+
+    .popup .btn {
+      display: inline-block;
+      padding: 14px 48px;
+      background: linear-gradient(135deg, #4285f4, #1557b0);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+    }
+
+    .popup .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(66, 133, 244, 0.3);
+    }
+
+    .popup .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .popup .btn i {
+      margin-right: 8px;
+    }
+
+    .popup .btn-close {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: #999;
+      cursor: pointer;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s ease;
+      padding: 8px;
+    }
+
+    .popup .btn-close:hover {
+      color: #666;
+    }
+
+    .popup .popup-footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    .popup .popup-footer i {
+      color: #34a853;
+      margin-right: 4px;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a2e;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      animation: toastIn 0.4s ease;
+      display: none;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show { display: block; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f5f7fa; }
+    ::-webkit-scrollbar-thumb { background: #dadce0; border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: #bdc1c6; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 12px 20px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .navbar .logo {
+        font-size: 22px;
+      }
+
+      .navbar .nav-links {
+        gap: 16px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+
+      .navbar .nav-links .subscribe-btn {
+        padding: 6px 16px;
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 40px 24px 36px;
+        margin: 0 12px 20px;
+        border-radius: 16px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero .hero-stats {
+        gap: 20px;
+      }
+
+      .hero .hero-stats .stat-item .number {
+        font-size: 20px;
+      }
+
+      .container {
+        padding: 0 12px 24px;
+      }
+
+      .article-card {
+        padding: 24px;
+        border-radius: 16px;
+      }
+
+      .article-card h2 {
+        font-size: 19px;
+      }
+
+      .article-card .card-arrow {
+        display: none;
+      }
+
+      .sidebar {
+        padding: 20px;
+      }
+
+      .newsletter-box .newsletter-form {
+        flex-direction: column;
+      }
+
+      .popup {
+        padding: 32px 24px 28px;
+      }
+
+      .popup .popup-timer {
+        gap: 8px;
+      }
+
+      .popup .popup-timer .time-unit {
+        padding: 6px 10px;
+        min-width: 44px;
+      }
+
+      .popup .popup-timer .time-unit .number {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .hero .hero-stats {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .article-card .meta {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .navbar .nav-links {
+        gap: 10px;
+        font-size: 12px;
+      }
+
+      .sidebar .trending-item .num {
+        font-size: 15px;
+        min-width: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="logo">
+    <span>Tech</span>Hub
+  </div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Tech</a>
+    <a href="#">Gadgets</a>
+    <a href="#">Reviews</a>
+    <a href="#">Deals</a>
+    <a href="#" class="subscribe-btn" onclick="showToast('📬 Thanks for subscribing!', 'success')">
+      <i class="fas fa-bell"></i> Subscribe
+    </a>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">🔥 Breaking News</div>
+    <h1>
+      Google Just Gave Everyone <span class="highlight">100GB Free Storage</span>
+    </h1>
+    <p>
+      A massive free storage upgrade has been quietly rolled out to all Gmail users. 
+      Here's how to claim yours before it expires.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="number">12.4K</span>
+        <span class="label">Views</span>
+      </div>
+      <div class="stat-item">
+        <span class="number">284</span>
+        <span class="label">Comments</span>
+      </div>
+      <div class="stat-item">
+        <span class="number">2h</span>
+        <span class="label">Ago</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTAINER ===== -->
+<div class="container">
+
+  <!-- ===== BREADCRUMB ===== -->
+  <div class="breadcrumb">
+    <a href="#"><i class="fas fa-home"></i></a>
+    <span class="separator">/</span>
+    <a href="#">Tech</a>
+    <span class="separator">/</span>
+    <a href="#">Google</a>
+    <span class="separator">/</span>
+    <span style="color:#666;">Free Storage Glitch</span>
+  </div>
+
+  <!-- ===== ARTICLE 1 ===== -->
+  <div class="article-card" onclick="showPopup()">
+    <span class="badge hot">🔥 HOT</span>
+    <h2>Google Just Gave Everyone 100GB Free Storage!</h2>
+    <p>
+      In a surprising move, Google has quietly rolled out a massive free storage upgrade 
+      for all Gmail users. Users are reporting that they've received 100GB of additional 
+      storage — completely free and without any notification.
+    </p>
+    <div class="meta">
+      <span class="author">
+        <span class="avatar">T</span>
+        TechHub Staff
+      </span>
+      <span><i class="fas fa-clock"></i> 2 hours ago</span>
+      <span><i class="fas fa-eye"></i> 12.4K views</span>
+      <span class="read-time"><i class="fas fa-book-open"></i> 3 min read</span>
+    </div>
+    <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+  </div>
+
+  <!-- ===== ARTICLE 2 ===== -->
+  <div class="article-card" onclick="showPopup()">
+    <span class="badge trending">📈 TRENDING</span>
+    <h2>Google Drive Storage Glitch: Users Getting Free Space</h2>
+    <p>
+      Multiple users are reporting that they're receiving free Google Drive storage 
+      after verifying their accounts. The glitch seems to be affecting users worldwide 
+      with some getting up to 200GB free.
+    </p>
+    <div class="meta">
+      <span class="author">
+        <span class="avatar" style="background:linear-gradient(135deg,#ea4335,#c62828);">S</span>
+        Sarah Johnson
+      </span>
+      <span><i class="fas fa-clock"></i> 4 hours ago</span>
+      <span><i class="fas fa-eye"></i> 8.7K views</span>
+      <span class="read-time"><i class="fas fa-book-open"></i> 4 min read</span>
+    </div>
+    <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+  </div>
+
+  <!-- ===== ARTICLE 3 ===== -->
+  <div class="article-card" onclick="showPopup()">
+    <span class="badge new">🆕 NEW</span>
+    <h2>Google Storage Upgrade: How to Claim Yours</h2>
+    <p>
+      We've confirmed that Google is rolling out a storage upgrade for Gmail users. 
+      Here's how you can claim your free 100GB storage in just 2 minutes — no credit 
+      card required, no hidden fees.
+    </p>
+    <div class="meta">
+      <span class="author">
+        <span class="avatar" style="background:linear-gradient(135deg,#34a853,#1b7e34);">M</span>
+        Michael Chen
+      </span>
+      <span><i class="fas fa-clock"></i> 6 hours ago</span>
+      <span><i class="fas fa-eye"></i> 5.2K views</span>
+      <span class="read-time"><i class="fas fa-book-open"></i> 2 min read</span>
+    </div>
+    <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+  </div>
+
+  <!-- ===== ARTICLE 4 ===== -->
+  <div class="article-card" onclick="showPopup()">
+    <span class="badge popular">⭐ POPULAR</span>
+    <h2>Google's Secret Storage Giveaway: What We Know</h2>
+    <p>
+      A mysterious storage upgrade is appearing on Google Drive accounts worldwide. 
+      Our investigation reveals this might be part of Google's 20th anniversary 
+      celebration — and it's completely free.
+    </p>
+    <div class="meta">
+      <span class="author">
+        <span class="avatar" style="background:linear-gradient(135deg,#fbbc04,#e37400);">E</span>
+        Emily Rodriguez
+      </span>
+      <span><i class="fas fa-clock"></i> 8 hours ago</span>
+      <span><i class="fas fa-eye"></i> 3.8K views</span>
+      <span class="read-time"><i class="fas fa-book-open"></i> 5 min read</span>
+    </div>
+    <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+  </div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <div class="sidebar">
+    <h3><span class="fire"><i class="fas fa-fire"></i></span> Trending Now</h3>
+    <div class="trending-item">
+      <span class="num top1">1</span>
+      <span class="text">Google 100GB free storage glitch</span>
+      <span class="trend-badge"><i class="fas fa-arrow-up"></i> +2.4K</span>
+    </div>
+    <div class="trending-item">
+      <span class="num top2">2</span>
+      <span class="text">Gmail users getting free upgrade</span>
+      <span class="trend-badge"><i class="fas fa-arrow-up"></i> +1.8K</span>
+    </div>
+    <div class="trending-item">
+      <span class="num top3">3</span>
+      <span class="text">How to claim Google storage</span>
+      <span class="trend-badge"><i class="fas fa-arrow-up"></i> +1.2K</span>
+    </div>
+    <div class="trending-item">
+      <span class="num">4</span>
+      <span class="text">Google Drive storage trick</span>
+      <span class="trend-badge"><i class="fas fa-arrow-up"></i> +876</span>
+    </div>
+    <div class="trending-item">
+      <span class="num">5</span>
+      <span class="text">Google storage hack for students</span>
+      <span class="trend-badge"><i class="fas fa-arrow-up"></i> +543</span>
+    </div>
+  </div>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <div class="newsletter-box">
+    <h3>📬 Don't Miss Out!</h3>
+    <p>Get the latest tech news and free storage alerts delivered to your inbox.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="Enter your email address" />
+      <button onclick="showToast('✅ Subscribed successfully!', 'success')">
+        Subscribe
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== AD SPACE ===== -->
+  <div class="ad-space">
+    <span>📢 Advertisement — Support independent tech journalism</span>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+    <a href="#">Advertise</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+  </div>
+  <p>© 2026 TechHub. All rights reserved. | Made with <i class="fas fa-heart" style="color:#ea4335;"></i> for tech enthusiasts</p>
+</footer>
+
+<!-- ===== POPUP ===== -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup">
+    <button class="popup-close" onclick="closePopup()"><i class="fas fa-times"></i></button>
+    <span class="icon">
+      <span class="gift-box">🎁</span>
+    </span>
+    <h2>🚀 Claim Your Free Storage!</h2>
+    <p>
+      Google is giving away <strong>100GB of free storage</strong> to active Gmail users.
+      This limited-time offer expires in <strong>24 hours</strong>.
+    </p>
+
+    <!-- ===== COUNTDOWN TIMER ===== -->
+    <div class="popup-timer" id="popupTimer">
+      <div class="time-unit">
+        <span class="number" id="hours">24</span>
+        <span class="label">Hours</span>
+      </div>
+      <div class="time-unit">
+        <span class="number" id="minutes">00</span>
+        <span class="label">Minutes</span>
+      </div>
+      <div class="time-unit">
+        <span class="number" id="seconds">00</span>
+        <span class="label">Seconds</span>
+      </div>
+    </div>
+
+    <a href="/article.html" class="btn">
+      <i class="fas fa-gift"></i> Claim Now — It's Free!
+    </a>
+    <br>
+    <button class="btn-close" onclick="closePopup()">No thanks, maybe later</button>
+    <div class="popup-footer">
+      <i class="fas fa-lock"></i> Secure &bull; No credit card required
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ============================================
+  // ===== TOAST SYSTEM =====
+  // ============================================
+  function showToast(msg, type = 'info') {
+    const toast = document.getElementById('toast');
+    const colors = {
+      success: '#34a853',
+      info: '#4285f4',
+      warning: '#fbbc04',
+      error: '#ea4335'
+    };
+    toast.textContent = msg;
+    toast.style.background = colors[type] || '#1a1a2e';
+    toast.classList.add('show');
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3500);
+  }
+
+  // ============================================
+  // ===== POPUP SYSTEM =====
+  // ============================================
+  function showPopup() {
+    document.getElementById('popupOverlay').classList.add('show');
+    startTimer();
+  }
+
+  function closePopup() {
+    document.getElementById('popupOverlay').classList.remove('show');
+    showToast('⏳ The offer is still available for 24 hours!', 'warning');
+  }
+
+  // Close popup on outside click
+  document.getElementById('popupOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closePopup();
+  });
+
+  // ============================================
+  // ===== COUNTDOWN TIMER =====
+  // ============================================
+  let timerInterval = null;
+  let totalSeconds = 86400; // 24 hours
+
+  function startTimer() {
+    if (timerInterval) return;
+    
+    timerInterval = setInterval(() => {
+      totalSeconds--;
+      
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      
+      if (totalSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }, 1000);
+  }
+
+  // ============================================
+  // ===== NAVBAR SCROLL EFFECT =====
+  // ============================================
+  window.addEventListener('scroll', function() {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // ============================================
+  // ===== AUTO POPUP =====
+  // ============================================
+  // Show popup after 4 seconds with delay
+  let popupTimeout = setTimeout(() => {
+    showPopup();
+  }, 4000);
+
+  // ============================================
+  // ===== KEYBOARD SHORTCUTS =====
+  // ============================================
+  document.addEventListener('keydown', function(e) {
+    // ESC to close popup
+    if (e.key === 'Escape') {
+      closePopup();
+    }
+    // Ctrl+Shift+D for admin panel
+    if (e.ctrlKey && e.shiftKey && e.key === 'D') {
+      e.preventDefault();
+      window.open('/admin', '_blank');
+      showToast('🔐 Opening Admin Panel...', 'info');
+    }
+  });
+
+  // ============================================
+  // ===== CONSOLE =====
+  // ============================================
+  console.log('📰 TechHub Blog v3.0 Loaded');
+  console.log('⌨️ Ctrl+Shift+D to open Admin Panel');
+  console.log('⏰ Popup will appear in 4 seconds');
+</script>
+</body>
+</html>
